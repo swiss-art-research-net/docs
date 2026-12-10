@@ -924,6 +924,75 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ??? example "JSON-LD"
     ```json
+    {
+        "@context": [
+            "https://linked.art/ns/v1/linked-art.json",
+            "https://docs.swissartresearch.net/ordea-report/provolone-context.jsonld"
+        ],
+        "@graph": [
+            {
+                "id": "ex:digitalreading/1234",
+                "type": "DigitalReading",
+                "_label": "Segmentation process",
+                "input": {
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471",
+                    "type": "DigitalObject",
+                    "_label": "Original image"
+                },
+                "output": {
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg",
+                    "type": "DigitalObject",
+                    "_label": "Segmented image",
+                    "crm:P165i_is_incorporated_in": {
+                        "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471"
+                    }
+                }
+            },
+            {
+                "id": "ex:similaritystatus/1234",
+                "type": "aaao:ZE14_Similarity_Status",
+                "_label": "Similarity relation between segment and original",
+                "is_produced_by": {
+                    "id": "ex:digitalreading/1234",
+                    "type": "DigitalReading"
+                },
+                "aaao:ZP43_has_similarity_subject": {
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg",
+                    "type": "DigitalObject"
+                },
+                "aaao:ZP44_ascribes_similarity_target": {
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471",
+                    "type": "DigitalObject"
+                },
+                "aaao:ZP45_ascribes_similarity_relation": {
+                    "id": "ex:type/derivative",
+                    "type": "Type",
+                    "_label": "derivative"
+                }
+            },
+            {
+                "id": "ex:referentialstatus/1234",
+                "type": "aaao:ZE12_Referential_Status",
+                "_label": "Feature element of segment",
+                "is_produced_by": {
+                    "id": "ex:digitalreading/1234",
+                    "type": "DigitalReading"
+                },
+                "aaao:ZP35_has_referential_subject": {
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg",
+                    "type": "DigitalObject"
+                },
+                "aaao:ZP36_ascribes_referent": {
+                    "id": "ex:type/colour-checker",
+                    "type": "Type",
+                    "_label": "colour checker"
+                },
+                "aaao:ZP38_ascribes_referential_mode": {
+                    "id": "crm:P138_represents"
+                }
+            }
+        ]
+    }
     ```
 
 ### Image geo-referencing (generic)
