@@ -918,9 +918,10 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 - *...*: ...
 
 **Example**
-> Image: https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471
+> The segmentation process applied to image https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471 (the original image) produced a segmented image, https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg, corresponding to the region of the original that starts at pixel (8083, 2548) and measures 1072 x 1810 pixels. The segmented image is incorporated in the original image and is a derivative of it, and it represents a feature of a given type (`feature type`).
+>
+> The original image can be inspected at:
 > https://jbhoward-dublin.github.io/IIIF-imageManipulation/index.html?imageID=https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471
-> Detected colour checker: https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg
 
 ??? example "JSON-LD"
     ```json
@@ -983,9 +984,9 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
                     "type": "DigitalObject"
                 },
                 "aaao:ZP36_ascribes_referent": {
-                    "id": "ex:type/colour-checker",
+                    "id": "ex:type/feature-type",
                     "type": "Type",
-                    "_label": "colour checker"
+                    "_label": "feature type"
                 },
                 "aaao:ZP38_ascribes_referential_mode": {
                     "id": "crm:P138_represents"
