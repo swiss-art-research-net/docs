@@ -205,7 +205,47 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
             "https://linked.art/ns/v1/linked-art.json",
             "https://docs.swissartresearch.net/ordea-report/provolone-context.jsonld"
         ],
-        ...
+        "id": "ex:service/1234",
+        "type": "crmpe:PE1_Service",
+        "identified_by":[
+            {
+                "type": "Name",
+                "id": "ex:service/1234/appellation/1",
+                "content": "GTA image similarity service"
+            },
+            {
+                "type": "Identifier",
+                "id": "ex:service/1234/appellation/2",
+                "content": "https://researchportal-staging.gta.arch.ethz.ch/sparql?repository=default",
+                "classified_as":{
+                    "type": "Type",
+                    "id": "https://vocab.getty.edu/aat/300404630",
+                    "rdfs:label":"URL"
+                }
+            }
+        ],
+        "referred_to_by":{
+            "type": "LinguisticObject",
+            "id": "ex:service/1234/linguisticobject/1",
+            "content": "The similarity search API for the GTA project, implemented as a SPARQL endpoint"
+        },
+        "crm:P01i_is_domain_of":{
+            "type":"crm:PC14_carried_out_by",
+            "id":"ex:service/1234/participation/1",
+            "crm:P02_has_range":{
+                "type":"Actor",
+                "id":"ex:person/1",
+                "identified_by":{
+                    "type": "Name",
+                    "id": "ex:person/1/appellation/1",
+                    "content": "Florian Kräutli"
+                }
+            },
+            "crm:P14.1_in_the_role_of":{
+                "type":"Type",
+                "rdfs:label":"Creator"
+            }
+        }
     }
     ```
 
