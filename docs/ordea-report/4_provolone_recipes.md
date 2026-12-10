@@ -907,15 +907,19 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
     }
     ```
 
-<!--
-
 ### Image segmentation
 
 **Description**: The segmentation of an image into multiple segments, as produced by a digital reading pipeline (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.19)).
 
 **Fields:**:
 
-- *...*: ...
+- *Timestamp*: The date or date range when the image segmentation was carried out (LAF.25) (mandatory)
+- *Target*: The digital object being segmented (PROF.27) (mandatory)
+- *Referenced classification*: The kind of object represented by segment (PROF.31) (mandatory)
+- *Reference relation*: The referential relation asserted to hold between the detected segment and the referenced object (PROF.29)
+- *Reference relation mode*: The mode of reference between the enriched digital object and the referenced object (PROF.30)
+- *Confidence score*: Model's confidence in segmenting the target digital object (PROF.2)
+- *Is produced by*: Links to the pipeline step (prediction) that produced the segmentation (PROF.7) (mandatory)
 
 **Example**
 > The segmentation process applied to image https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471 (the original image) produced a segmented image, https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg, corresponding to the region of the original that starts at pixel (8083, 2548) and measures 1072 x 1810 pixels. The segmented image is incorporated in the original image and is a derivative of it, and it represents a feature of a given type (`feature type`).
@@ -995,6 +999,8 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
         ]
     }
     ```
+
+<!--
 
 ### Image geo-referencing (generic)
 
