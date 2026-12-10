@@ -939,6 +939,11 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
                 "id": "ex:digitalreading/1234",
                 "type": "DigitalReading",
                 "_label": "Segmentation process",
+                "classified_as": {
+                    "id": "https://vocabulary.swissartresearch.net/provolone/ImageSegmentation",
+                    "type": "Type",
+                    "_label": "Image segmentation"
+                },
                 "input": {
                     "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471",
                     "type": "DigitalObject",
