@@ -14,7 +14,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Project
 
-**Description**: A project is the context within which a digital reading pipeline is created and implemented. (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.15_Project)).
+**Description**: A project is the context within which a digital reading pipeline is created and implemented. (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.15)).
 
 **Fields:**
 
@@ -82,7 +82,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Digital object
 
-**Description**: The digital object that is consumed/generated/used by a digital reading pipeline. (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.7_Digital+Object)).
+**Description**: The digital object that is consumed/generated/used by a digital reading pipeline. (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.7)).
 
 **Fields:**
 
@@ -183,7 +183,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Service
 
-**Description**: Any hosted service that can be used to perform tasks related to a digital reading pipeline, such as data labelling, analysis, processing, etc. (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.6_Digital+Reading+-+Data+Analysis)).
+**Description**: Any hosted service that can be used to perform tasks related to a digital reading pipeline, such as data labelling, analysis, processing, etc. (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.1)).
 
 **Fields:**
 
@@ -340,7 +340,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Model training step
 
-**Description**: The step of a digital reading pipeline that consists in training a machine learning statistical model for performing a given task, typically by means of a manually labelled dataset (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.3_Digital+Reading+-+Model+Training)).
+**Description**: The step of a digital reading pipeline that consists in training a machine learning statistical model for performing a given task, typically by means of a manually labelled dataset (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.3)).
 
 **Fields:**
 
@@ -462,7 +462,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Prediction step
 
-**Description**: The step of a digital reading pipeline at which a statistical machine learning model makes predictions on unseen data (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.4_Digital+Reading+-+Prediction)).
+**Description**: The step of a digital reading pipeline at which a statistical machine learning model makes predictions on unseen data (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.4)).
 
 **Fields:**
 
@@ -573,7 +573,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Data transformation step
 
-**Description**: The step of a digital reading pipeline that consists in transforming data into a derivative form (e.g., format conversion, binarisation of images, etc.), often performed as a pre-processing step (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.5_Digital+Reading+-+Data+Transformation)).
+**Description**: The step of a digital reading pipeline that consists in transforming data into a derivative form (e.g., format conversion, binarisation of images, etc.), often performed as a pre-processing step (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.5)).
 
 **Specific fields (in addition to the generic ones):**
 
@@ -685,7 +685,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Image classification
 
-**Description**: The automatic classification of a digital object according to a pre-defined taxonomy, produced by a digital reading pipeline (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.10_Enrichment+-+Classification)).
+**Description**: The automatic classification of a digital object according to a pre-defined taxonomy, produced by a digital reading pipeline (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.10)).
 
 **Fields:**
 
@@ -786,7 +786,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Image similarity detection
 
-**Description**: The similarity between any two digital objects (source, target) as detected by a digital reading pipeline (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.11_Enrichment+-+Similarity)).
+**Description**: The similarity between any two digital objects (source, target) as detected by a digital reading pipeline (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.11)).
 
 **Fields:**:
 
@@ -808,7 +808,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ### Image segmentation
 
-**Description**: The segmentation of an image into multiple segments, as produced by a digital reading pipeline (See [model documentation on Zellij](https://zellij.takin.delving.io/docs/display/appcQruLQ0OWFHWlX/Models?search=PROM.19_Enrichment+-+Image+Segmentation+-+by+Referent+Classification)).
+**Description**: The segmentation of an image into multiple segments, as produced by a digital reading pipeline (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.19)).
 
 **Fields:**:
 
