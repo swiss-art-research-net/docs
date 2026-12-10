@@ -828,7 +828,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Description**: The similarity between any two digital objects (source, target) as detected by a digital reading pipeline (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.11)).
 
-**Fields:**:
+**Fields:**
 
 - *Timestamp*: The date or date range when the similarity was detected (LAF.25)
 - *Source*: The first digital object to be compared (PROF.8)
@@ -911,7 +911,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Description**: The segmentation of an image into multiple segments, as produced by a digital reading pipeline (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.19)).
 
-**Fields:**:
+**Fields:**
 
 - *Timestamp*: The date or date range when the image segmentation was carried out (LAF.25) (mandatory)
 - *Target*: The digital object being segmented (PROF.27) (mandatory)
@@ -1011,7 +1011,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Description**: TODO (See [model documentation on Zellij]()).
 
-**Fields:**:
+**Fields:**
 
 - *Timestamp*:  
 - *Target*:
@@ -1028,7 +1028,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Description**: TODO (See [model documentation on Zellij]()).
 
-**Fields:**:
+**Fields:**
 
 - *Timestamp*: The date or date range when the image digital object was geo-referenced. 
 - *Target*:
