@@ -822,7 +822,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 ```
 -->
 
-<!--
+
 
 ### Image similarity detection
 
@@ -840,11 +840,74 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Example**
 
-> List of images that are similar to image [`cms-182741`](https://iiif.gta.arch.ethz.ch/iiif/2/cms-182741/full/300,/0/default.jpg), as returned by the image similarity API of the grp project, available at the URL https://researchportal-staging.gta.arch.ethz.ch/sparql. 
+> The similarity between image https://iiif.gta.arch.ethz.ch/iiif/2/cms-182741 and image https://iiif.gta.arch.ethz.ch/iiif/2/cms-132259 is of 87.7, as computed by the GTA image similarity API on 7/10/2025.
 
 ??? example "JSON-LD"
     ```json
+    {
+        "@context": [
+            "https://linked.art/ns/v1/linked-art.json",
+            "https://docs.swissartresearch.net/ordea-report/provolone-context.jsonld"
+        ],
+        "id": "ex:similaritystatus/1234",
+        "type": "aaao:ZE14_Similarity_Status",
+        "_label": "Similarity between images cms-182741 and cms-132259",
+        "referred_to_by": {
+            "type": "LinguisticObject",
+            "id": "ex:similaritystatus/1234/linguisticobject/1",
+            "content": "Images cms-182741 and cms-132259 have a similarity score of 87.7, as computed by the GTA image similarity API."
+        },
+        "aaao:ZP43_has_similarity_subject": {
+            "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-182741",
+            "type": "DigitalObject",
+            "identified_by": {
+                "type": "Identifier",
+                "id": "ex:digitalobject/cms-182741/identifier/1",
+                "content": "cms-182741"
+            }
+        },
+        "aaao:ZP44_ascribes_similarity_target": {
+            "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-132259",
+            "type": "DigitalObject",
+            "identified_by": {
+                "type": "Identifier",
+                "id": "ex:digitalobject/cms-132259/identifier/1",
+                "content": "cms-132259"
+            }
+        },
+        "aaao:ZP45_ascribes_similarity_relation": {
+            "id": "crm:P130_shows_features_of"
+        },
+        "aaao:ZP122_has_ascribed_dimension": {
+            "id": "ex:similaritystatus/1234/dimension",
+            "type": "Dimension",
+            "classified_as": {
+                "id": "https://vocabulary.swissartresearch.net/provolone/SimilarityScore",
+                "type": "Type",
+                "_label": "Similarity score"
+            },
+            "value": 87.7
+        },
+        "is_produced_by": {
+            "id": "ex:digitalreading/101112",
+            "type": "DigitalReading",
+            "_label": "GTA image similarity detection",
+            "crmpe:PP61_used_service": {
+                "id": "ex:service/1234",
+                "type": "crmpe:PE1_Service",
+                "_label": "GTA image similarity service"
+            }
+        },
+        "timespan": {
+            "id": "ex:similaritystatus/1234/timespan",
+            "type": "TimeSpan",
+            "begin_of_the_begin": "2025-10-07T00:00:00+02:00",
+            "end_of_the_end": "2025-10-07T23:59:59+02:00"
+        }
+    }
     ```
+
+<!--
 
 ### Image segmentation
 
