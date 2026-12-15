@@ -174,26 +174,26 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
         ],
         "id": "ex:software/1234",
         "type": "Software",
-        "identified_by":[
+        "identified_by": [
             {
                 "type": "Name",
-                "id": "ex:digitalobject/101112/appellation/1",
+                "id": "ex:software/1234/appellation/1",
                 "content": "model training.ipynb"
             },
             {
-            "type": "Identifier",
-            "id": "ex:digitalobject/101112/appellation/2",
-            "content": "https://github.com/swiss-art-research-net/bso-image-classification/blob/main/notebooks/model%20training.ipynb",
-            "classified_as":{
-                "type": "Type",
-                "id": "https://vocab.getty.edu/aat/300404630",
-                "rdfs:label":"URL"
+                "type": "Identifier",
+                "id": "ex:software/1234/appellation/2",
+                "content": "https://github.com/swiss-art-research-net/bso-image-classification/blob/main/notebooks/model%20training.ipynb",
+                "classified_as": {
+                    "type": "Type",
+                    "id": "https://vocab.getty.edu/aat/300404630",
+                    "rdfs:label": "URL"
                 }
             }
         ],
-        "referred_to_by":{
+        "referred_to_by": {
             "type": "LinguisticObject",
-            "id": "ex:software/1/linguisticobject/1",
+            "id": "ex:software/1234/linguisticobject/1",
             "content": "The Jupyter notebook that was used to train the BSO image classification model."
         }
     }
