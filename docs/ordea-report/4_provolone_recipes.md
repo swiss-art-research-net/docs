@@ -12,13 +12,15 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 ## Generic models
 
+Fields marked \* are required by the SHACL shape.
+
 ### Project
 
 **Description**: A project is the context within which a digital reading pipeline is created and implemented. (See [model documentation on Pletka](https://pletka.io/projects/PRO/models/PROM.15)).
 
 **Fields:**
 
- - *Name*: The name of the project (LAF.6)
+ - *Name*\*: The name of the project (LAF.6)
  - *Actor*: A person or institution participating to the project (SRDF.129)
  - *Actor role*: The role played by a given person or institution in the project (SRDF.130)
  - *Description*: A description of the project (LAF.15)
@@ -104,10 +106,10 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Fields:**
 
- - *Name*: The name of the digital object
- - *Identifier*: The identifier of the digital object
+ - *Name*\*: The name of the digital object
+ - *Identifier*\*: The identifier of the digital object
  - *Type*: The kind of digital object
- - *Description*: A description of the digital object
+ - *Description*\*: A description of the digital object
  - *Part of dataset*: The dataset of which a given digital object is part
 
   **Example**
@@ -155,10 +157,10 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Fields:**
 
- - *Name*: The name of the software
+ - *Name*\*: The name of the software
  - *Type*: The kind of software (remove?)
- - *Identifier*: An identifier for the software
- - *Description*: A description of the software
+ - *Identifier*\*: An identifier for the software
+ - *Description*\*: A description of the software
  - *URL*: The URL of an online resource providing information about the project or containing the software itself.
 
  **Example**
@@ -205,9 +207,9 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
 
 **Fields:**
 
- - *Name*: The name of the service
+ - *Name*\*: The name of the service
  - *Type*: The type of service, typically expressed by means of a controlled vocabulary
- - *Description*: A description of the service
+ - *Description*\*: A description of the service
  - *Actor*: A person or institution involved in activities related to the service (e.g. development, maintenance, hosting, etc.)
  - *Actor Role*: The role played by a given person or institution with respect to the service
  - *URI*: The URI of the service
