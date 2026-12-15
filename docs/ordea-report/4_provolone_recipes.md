@@ -121,7 +121,7 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
             "https://linked.art/ns/v1/linked-art.json",
             "https://docs.swissartresearch.net/ordea-report/provolone-context.jsonld"
         ],
-        "id": "digitalobject/5678",
+        "id": "ex:digitalobject/5678",
         "type": "DigitalObject",
         "identified_by":[
             {
@@ -130,13 +130,13 @@ Finally, in the section [**URI templates**](#uri-templates) we provide some guid
                 "content": "data/imageAnnotations.csv"
             },
             {
-            "type": "Identifier",
-            "id": "ex:digitalobject/5678/appellation/2",
-            "content": "https://raw.githubusercontent.com/swiss-art-research-net/bso-image-classification/refs/heads/main/data/imageAnnotations.csv",
-            "classified_as":{
-                "type": "Type",
-                "id": "https://vocab.getty.edu/aat/300404630",
-                "rdfs:label":"URL"
+                "type": "Identifier",
+                "id": "ex:digitalobject/5678/appellation/2",
+                "content": "https://raw.githubusercontent.com/swiss-art-research-net/bso-image-classification/refs/heads/main/data/imageAnnotations.csv",
+                "classified_as": {
+                    "type": "Type",
+                    "id": "https://vocab.getty.edu/aat/300404630",
+                    "rdfs:label": "URL"
                 }
             }
         ],
