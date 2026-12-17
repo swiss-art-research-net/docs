@@ -1147,13 +1147,13 @@ Fields marked \* are required by the SHACL shape.
 
 **Fields:**
 
-- *Timestamp*: The date or date range when the image segmentation was carried out (LAF.25) (mandatory)
-- *Target*: The digital object being segmented (PROF.27) (mandatory)
-- *Referenced classification*: The kind of object represented by segment (PROF.31) (mandatory)
-- *Reference relation*: The referential relation asserted to hold between the detected segment and the referenced object (PROF.29)
+- *Timestamp*: The date or date range when the image segmentation was carried out (LAF.25)
+- *Target*: The digital object being segmented (PROF.27)
+- *Referenced classification*\*: The kind of object represented by segment (PROF.31)
+- *Reference relation*\*: The referential relation asserted to hold between the detected segment and the referenced object (PROF.29)
 - *Reference relation mode*: The mode of reference between the enriched digital object and the referenced object (PROF.30)
 - *Confidence score*: Model's confidence in segmenting the target digital object (PROF.2)
-- *Is produced by*: Links to the pipeline step (prediction) that produced the segmentation (PROF.7) (mandatory)
+- *Is produced by*: Links to the pipeline step (prediction) that produced the segmentation (PROF.7)
 
 **Example**
 > The segmentation process applied to image https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471 (the original image) produced a segmented image, https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg, corresponding to the region of the original that starts at pixel (8083, 2548) and measures 1072 x 1810 pixels. The segmented image is incorporated in the original image and is a derivative of it, and it represents a feature of a given type (`feature type`).
@@ -1170,9 +1170,18 @@ Fields marked \* are required by the SHACL shape.
         ],
         "@graph": [
             {
-                "id": "ex:digitalreading/1234",
+                "id": "ex:digitalreading/192021",
                 "type": "DigitalReading",
-                "_label": "Segmentation process",
+                "identified_by": {
+                    "type": "Name",
+                    "id": "ex:digitalreading/192021/appellation/1",
+                    "content": "Segmentation process"
+                },
+                "referred_to_by": {
+                    "type": "LinguisticObject",
+                    "id": "ex:digitalreading/192021/linguisticobject/1",
+                    "content": "Segmentation of image cms-147471 into a region starting at pixel (8083, 2548) and measuring 1072 x 1810 pixels."
+                },
                 "classified_as": {
                     "id": "https://vocabulary.swissartresearch.net/provolone/ImageSegmentation",
                     "type": "Type",
@@ -1181,32 +1190,61 @@ Fields marked \* are required by the SHACL shape.
                 "input": {
                     "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471",
                     "type": "DigitalObject",
-                    "_label": "Original image"
+                    "identified_by": [
+                        {
+                            "type": "Name",
+                            "id": "ex:digitalobject/cms-147471/appellation/1",
+                            "content": "Image cms-147471"
+                        },
+                        {
+                            "type": "Identifier",
+                            "id": "ex:digitalobject/cms-147471/appellation/2",
+                            "content": "cms-147471"
+                        }
+                    ],
+                    "referred_to_by": {
+                        "type": "LinguisticObject",
+                        "id": "ex:digitalobject/cms-147471/linguisticobject/1",
+                        "content": "Image cms-147471, the original image segmented in the GTA example."
+                    }
                 },
                 "output": {
                     "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg",
                     "type": "DigitalObject",
-                    "_label": "Segmented image",
+                    "identified_by": [
+                        {
+                            "type": "Name",
+                            "id": "ex:digitalobject/cms-147471-segment/appellation/1",
+                            "content": "Segment of image cms-147471"
+                        },
+                        {
+                            "type": "Identifier",
+                            "id": "ex:digitalobject/cms-147471-segment/appellation/2",
+                            "content": "cms-147471/8083,2548,1072,1810"
+                        }
+                    ],
+                    "referred_to_by": {
+                        "type": "LinguisticObject",
+                        "id": "ex:digitalobject/cms-147471-segment/linguisticobject/1",
+                        "content": "Region of image cms-147471 starting at pixel (8083, 2548) and measuring 1072 x 1810 pixels."
+                    },
                     "crm:P165i_is_incorporated_in": {
                         "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471"
                     }
                 }
             },
             {
-                "id": "ex:similaritystatus/1234",
+                "id": "ex:similaritystatus/5678",
                 "type": "aaao:ZE14_Similarity_Status",
                 "_label": "Similarity relation between segment and original",
                 "is_produced_by": {
-                    "id": "ex:digitalreading/1234",
-                    "type": "DigitalReading"
+                    "id": "ex:digitalreading/192021"
                 },
                 "aaao:ZP43_has_similarity_subject": {
-                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg",
-                    "type": "DigitalObject"
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg"
                 },
                 "aaao:ZP44_ascribes_similarity_target": {
-                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471",
-                    "type": "DigitalObject"
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471"
                 },
                 "aaao:ZP45_ascribes_similarity_relation": {
                     "id": "ex:type/derivative",
@@ -1219,20 +1257,23 @@ Fields marked \* are required by the SHACL shape.
                 "type": "aaao:ZE12_Referential_Status",
                 "_label": "Feature element of segment",
                 "is_produced_by": {
-                    "id": "ex:digitalreading/1234",
-                    "type": "DigitalReading"
+                    "id": "ex:digitalreading/192021"
                 },
                 "aaao:ZP35_has_referential_subject": {
-                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg",
-                    "type": "DigitalObject"
+                    "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-147471/8083,2548,1072,1810/800,/0/default.jpg"
                 },
                 "aaao:ZP36_ascribes_referent": {
                     "id": "ex:type/feature-type",
                     "type": "Type",
                     "_label": "feature type"
                 },
+                "aaao:ZP37_ascribes_referential_relation": {
+                    "id": "crm:P67_refers_to",
+                    "type": "Type"
+                },
                 "aaao:ZP38_ascribes_referential_mode": {
-                    "id": "crm:P138_represents"
+                    "id": "crm:P138_represents",
+                    "type": "Type"
                 }
             }
         ]
