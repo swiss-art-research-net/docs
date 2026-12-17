@@ -946,10 +946,22 @@ Fields marked \* are required by the SHACL shape.
         "has_target": {
             "id": "https://resource.swissartresearch.net/artwork/zbz-010462860",
             "type": "DigitalObject",
-            "identified_by": {
-                "type": "Identifier",
-                "id": "ex:digitalobject/zbz-010462860/identifier/1",
-                "content": "zbz-010462860"
+            "identified_by": [
+                {
+                    "type": "Name",
+                    "id": "ex:digitalobject/zbz-010462860/appellation/1",
+                    "content": "Image zbz-010462860"
+                },
+                {
+                    "type": "Identifier",
+                    "id": "ex:digitalobject/zbz-010462860/appellation/2",
+                    "content": "zbz-010462860"
+                }
+            ],
+            "referred_to_by": {
+                "type": "LinguisticObject",
+                "id": "ex:digitalobject/zbz-010462860/linguisticobject/1",
+                "content": "Image zbz-010462860, the digital object classified in the BSO image classification example."
             }
         },
         "classified_as": {
@@ -957,59 +969,46 @@ Fields marked \* are required by the SHACL shape.
             "type": "Type",
             "_label": "landscape"
         },
+        "aaao:ZP13_ascribes_classification_relation": {
+            "id": "crm:P2_has_type",
+            "type": "Type"
+        },
         "is_produced_by": {
             "id": "ex:digitalreading/101112",
             "type": "DigitalReading",
-            "_label": "BSO Image Classification Prediction"
+            "identified_by": {
+                "type": "Name",
+                "id": "ex:digitalreading/101112/appellation/1",
+                "content": "BSO Image Classification Prediction"
+            },
+            "classified_as": {
+                "type": "Type",
+                "id": "provoc:Prediction",
+                "rdfs:label": "Prediction"
+            },
+            "referred_to_by": {
+                "type": "LinguisticObject",
+                "id": "ex:digitalreading/101112/linguisticobject/1",
+                "content": "Prediction of image classes on unseen data from the BSO project."
+            }
         },
         "confidence": {
             "id": "ex:classificatorystatus/1234/confidence",
             "type": "Dimension",
-            "value": 0.099732
+            "value": 0.099732,
+            "unit": {
+                "id": "http://qudt.org/vocab/unit/UNITLESS",
+                "type": "MeasurementUnit",
+                "_label": "unitless"
+            }
         },
-        "begin_of_the_begin": "2023-05-12T10:15:30Z"
+        "timespan": {
+            "id": "ex:classificatorystatus/1234/timespan",
+            "type": "TimeSpan",
+            "begin_of_the_begin": "2023-05-12T10:15:30Z"
+        }
     }
     ```
-<!--
-**Turtle output:**
-```turtle
-
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix aaao: <https://ontology.swissartresearch.net/aaao/> .
-@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
-<https://example.swissartresearch.net/type/classification/landscape> a crm:E55_Type .
-
-<https://example.swissartresearch.net/type/classification/notlandscape> a crm:E55_Type .
-
-<https://examples.swissartresearch.net/classificatorystatus/1234> a aaao:ZE4_Classificatory_Status ;
-
-    # Target: the digital object being classified
-    aaao:ZP11_has_classificatory_subject <https://resource.swissartresearch.net/artwork/nb-482132> ; 
-     
-    # Is produced by: Links to the pipeline step (prediction) that produced the classification.
-     aaao:ZP42i_was_intentionally_initiated_by <https://examples.swissartresearch.net/digitalreading/91011> ;
-    
-    # Confidence score: Model's confidence in predicting a given label for the target digital object.
-    aaao:ZP122_has_ascribed_dimension <https://examples.swissartresearch.net/classificatorystatus/1234/confidence> ;
-
-    # Timestamp – begin: The date or date range when the classification was carried out.
-    crm:P4_has_time-span <https://examples.swissartresearch.net/classificatorystatus/1234/timestamp> ;
-    
-    # The classification label assigned by the model's prediction.
-    aaao:ZP12_ascribes_classification <https://example.swissartresearch.net/type/classification/landscape> .
-
-<https://examples.swissartresearch.net/classificatorystatus/1234/dimension> a crm:E54_Dimension ;
-    rdfs:value "0.017831"^^xsd:double .
-
-<https://examples.swissartresearch.net/classificatorystatus/1234/timestamp> a E52_Time-Span ;
-    crm:P82a_begin_of_the_begin "2023-05-12T10:15:30Z" .
-
-```
--->
-
-
 
 ### Image similarity detection
 
