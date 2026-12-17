@@ -918,9 +918,9 @@ Fields marked \* are required by the SHACL shape.
 
 - *Timestamp*: The date or date range when the classification was performed (LAF.25)
 - *Target*: The digital object being classified (PROF.4)
-- *Class label*: The classification label assigned by the model's prediction (ANTF.5)
-- *Class label URI*: The URI where a definition of the label used can be found (ANTF.6)
-- *Ascribed relation*: TODO (also in the spreadsheet)
+- *Class label*\*: The classification label assigned by the model's prediction (ANTF.5)
+- *Class label URI*\*: The URI where a definition of the label used can be found (ANTF.6)
+- *Ascribed relation*\*: The classification relation ascribed to the object; for this model it is crm:P2_has_type (PROF.21)
 - *Confidence score*: Model's confidence in predicting a given label for the target digital object (ANTF.2)
 - *Is produced by*: Links to the pipeline step (prediction) that produced the classification (PROF.7)
 
