@@ -38,7 +38,8 @@
   
       "crm": "http://www.cidoc-crm.org/cidoc-crm/",
       "has_dependency": "crm:P20_had_specific_purpose",
-      "part_of": "crm:P9i_forms_part_of"
+      "part_of": "crm:P9i_forms_part_of",
+      "provoc": "https://vocabulary.swissartresearch.net/provolone/"
     }
   }
   
