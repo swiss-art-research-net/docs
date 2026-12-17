@@ -297,7 +297,7 @@ Fields marked \* are required by the SHACL shape.
 **Generic fields:**
 
  - *Type*: The type of the pipeline step, typically expressed by means of a controlled vocabulary (LAF.11)
- - *Name*: The name of the pipeline step (LAF.6)
+ - *Name*\*: The name of the pipeline step (LAF.6)
  - *Description*: A brief description of the pipeline step (LAF.15)
  - *Timestamp – begin*: The timestamp of the date when a given pipeline step started (LAF.25)
  - *Timestamp – end*: The timestamp of the date when a given pipeline step ended (LAF.26)
@@ -310,6 +310,7 @@ Fields marked \* are required by the SHACL shape.
 
 **Specific fields (in addition to the generic ones):**
 
+ - *Description*\*: A brief description of the pipeline step (LAF.15)
  - *Tool*: The digital tool to perform data labeling (SEMF.133) 
  - *Input*: The input digital objects (e.g. texts, images, etc.) on which labeling is performed (SEMF.35)
  - *Output*: A collection of manually labeled digital objects. The type of labels directly depends on the ML task at hand (SEMF.34)
@@ -432,6 +433,8 @@ Fields marked \* are required by the SHACL shape.
 
 **Fields:**
 
+ - *Name*\*: The name of the pipeline step (LAF.6)
+ - *Description*\*: A brief description of the pipeline step (LAF.15)
  - *Input*: The labeled data (e.g. texts, images, etc.) that was used to train the model (SEMF.35)
  - *Output*: The trained model produced (SEMF.34)
  - *Log file*: Optionally, the model training process may produce a log file (PROF.1)
@@ -578,6 +581,8 @@ Fields marked \* are required by the SHACL shape.
 
 **Fields:**
 
+- *Name*\*: The name of the pipeline step (LAF.6)
+- *Description*\*: A brief description of the pipeline step (LAF.15)
 - *Input*: A set of input digital objects (SEMF.35)
 - *Output*: Digital object(s) containing the model's predictions (SEMF.34)
 - *Log file*: Optionally, the prediction process may produce a log file (ANTF.1)
@@ -874,6 +879,10 @@ Fields marked \* are required by the SHACL shape.
 ### Data analysis step
 
 🚧 This section is still work-in-progress 🔜
+
+**Fields:**
+
+ - *Name*\*: The name of the pipeline step (LAF.6)
 
 **Example**
 
