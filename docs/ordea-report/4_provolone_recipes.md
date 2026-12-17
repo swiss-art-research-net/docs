@@ -449,101 +449,125 @@ Fields marked \* are required by the SHACL shape.
             "https://linked.art/ns/v1/linked-art.json",
             "https://docs.swissartresearch.net/ordea-report/provolone-context.jsonld"
         ],
-        "id":"ex:/digitalreading/5678",
-        "type":"DigitalReading",
-        "_label": "BSO Image Classification Model Training Step",
-        "begin_of_the_begin":"2023-05-12T10:15:30Z",
-        "end_of_the_end": "2023-05-12T10:19:30Z",
-        "classified_as": "provoc:/Training",
+        "id": "ex:digitalreading/5678",
+        "type": "DigitalReading",
+        "identified_by": {
+            "type": "Name",
+            "id": "ex:digitalreading/5678/appellation/1",
+            "content": "BSO Image Classification Model Training Step"
+        },
+        "classified_as": {
+            "type": "Type",
+            "id": "provoc:Training",
+            "rdfs:label": "Training"
+        },
+        "referred_to_by": {
+            "type": "LinguisticObject",
+            "id": "ex:digitalreading/5678/linguisticobject/1",
+            "content": "The model training step of the digital reading pipeline developed by SARI for the Bilder der Schweiz Online (BSO) project. A dataset of manually labelled images (data/imageAnnotations.csv) is used to train the model, and the trained model is then saved as models/model.pkl."
+        },
+        "timespan": {
+            "id": "ex:digitalreading/5678/timespan",
+            "type": "TimeSpan",
+            "begin_of_the_begin": "2023-05-12T10:15:30Z",
+            "end_of_the_end": "2023-05-12T10:19:30Z"
+        },
         "part_of": {
             "id": "ex:project/1234",
             "type": "Project",
-            "identified_by":[
-            {
+            "identified_by": {
                 "type": "Name",
                 "id": "ex:project/1234/appellation/1",
                 "content": "Bilder der Schweiz Online (BSO)"
-            },
-            {
-            "type": "Identifier",
-            "id": "ex:project/1234/appellation/2",
-            "content": "https://www.sari.uzh.ch/en/Projects/bilder-der-schweiz-online.html",
-            "classified_as":{
-                "type": "Type",
-                "id": "https://vocab.getty.edu/aat/300404630",
-                "rdfs:label":"URL"
-                }
             }
-            ]
         },
         "code": {
-            "id": "digitalobject/101112",
+            "id": "ex:software/101112",
             "type": "Software",
-            "identified_by":[
+            "identified_by": [
                 {
                     "type": "Name",
-                    "id": "ex:project/101112/appellation/1",
+                    "id": "ex:software/101112/appellation/1",
                     "content": "model training.ipynb"
                 },
                 {
-                "type": "Identifier",
-                "id": "ex:project/101112/appellation/2",
-                "content": "https://github.com/swiss-art-research-net/bso-image-classification/blob/main/notebooks/model%20training.ipynb",
-                "classified_as":{
-                    "type": "Type",
-                    "id": "https://vocab.getty.edu/aat/300404630",
-                    "rdfs:label":"URL"
+                    "type": "Identifier",
+                    "id": "ex:software/101112/appellation/2",
+                    "content": "https://github.com/swiss-art-research-net/bso-image-classification/blob/main/notebooks/model%20training.ipynb",
+                    "classified_as": {
+                        "type": "Type",
+                        "id": "https://vocab.getty.edu/aat/300404630",
+                        "rdfs:label": "URL"
                     }
                 }
             ],
-            "referred_to_by":{
+            "referred_to_by": {
                 "type": "LinguisticObject",
-                "id": "ex:digitalobject/101112/linguisticobject/1",
-                "content": "The Jupyter notebooked used to train the model for the BSO image classification pipeline."
+                "id": "ex:software/101112/linguisticobject/1",
+                "content": "The Jupyter notebook used to train the model for the BSO image classification pipeline."
             }
         },
-        "input":{
-            "id": "digitalobject/5678",
+        "input": {
+            "id": "ex:digitalobject/5678",
             "type": "DigitalObject",
-            "identified_by":[
+            "identified_by": [
                 {
                     "type": "Name",
                     "id": "ex:digitalobject/5678/appellation/1",
                     "content": "data/imageAnnotations.csv"
+                },
+                {
+                    "type": "Identifier",
+                    "id": "ex:digitalobject/5678/appellation/2",
+                    "content": "https://raw.githubusercontent.com/swiss-art-research-net/bso-image-classification/refs/heads/main/data/imageAnnotations.csv",
+                    "classified_as": {
+                        "type": "Type",
+                        "id": "https://vocab.getty.edu/aat/300404630",
+                        "rdfs:label": "URL"
+                    }
                 }
-            ]
-        }
-        ,
-        "output": {
-            "id": "digitalobject/91011",
-            "type": "Software",
-            "identified_by":[
-            {
-                "type": "Name",
-                "id": "ex:digitalobject/91011/appellation/1",
-                "content": "model.pkl"
-            },
-            {
-            "type": "Identifier",
-            "id": "ex:digitalobject/91011/appellation/2",
-            "content": "https://github.com/swiss-art-research-net/bso-image-classification/blob/main/models/model.pkl",
-            "classified_as":{
-                "type": "Type",
-                "id": "https://vocab.getty.edu/aat/300404630",
-                "rdfs:label":"URL"
-                }
-            }
             ],
-            "referred_to_by":{
+            "referred_to_by": {
+                "type": "LinguisticObject",
+                "id": "ex:digitalobject/5678/linguisticobject/1",
+                "content": "CSV file containing labeled data for image classification in the BSO project."
+            }
+        },
+        "output": {
+            "id": "ex:digitalobject/91011",
+            "type": "DigitalObject",
+            "identified_by": [
+                {
+                    "type": "Name",
+                    "id": "ex:digitalobject/91011/appellation/1",
+                    "content": "model.pkl"
+                },
+                {
+                    "type": "Identifier",
+                    "id": "ex:digitalobject/91011/appellation/2",
+                    "content": "https://github.com/swiss-art-research-net/bso-image-classification/blob/main/models/model.pkl",
+                    "classified_as": {
+                        "type": "Type",
+                        "id": "https://vocab.getty.edu/aat/300404630",
+                        "rdfs:label": "URL"
+                    }
+                }
+            ],
+            "referred_to_by": {
                 "type": "LinguisticObject",
                 "id": "ex:digitalobject/91011/linguisticobject/1",
                 "content": "Image classification model trained on manually labelled BSO data."
             }
         },
         "has_dependency": {
-            "id": "ex:/digitalreading/91011",
+            "id": "ex:digitalreading/101112",
+            "type": "Activity",
             "_label": "BSO Image Classification Prediction",
-            "classified_as": "provoc:Prediction"
+            "classified_as": {
+                "type": "Type",
+                "id": "provoc:Prediction",
+                "rdfs:label": "Prediction"
+            }
         }
     }
     ```
