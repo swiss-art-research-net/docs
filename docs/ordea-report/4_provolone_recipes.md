@@ -1018,8 +1018,8 @@ Fields marked \* are required by the SHACL shape.
 
 - *Timestamp*: The date or date range when the similarity was detected (LAF.25)
 - *Source*: The first digital object to be compared (PROF.8)
-- *Target*: The second digital object to be compared (PROF.9)
-- *Similarity relation*: The general kind of relation asserted between the objects (PROF.10)
+- *Target*\*: The second digital object to be compared (PROF.9)
+- *Similarity relation*\*: The similarity relation ascribed between the objects; for this model it is crm:P130_shows_features_of (PROF.10)
 - *Similarity Status Mode*: The mode of being similar (PROF.11)
 - *Similarity score*: A score representing the degree of similarity between two digital objects (PROF.2)
 - *Is produced by*: Links to the pipeline step that detected the similarity (PROF.7)
@@ -1046,23 +1046,48 @@ Fields marked \* are required by the SHACL shape.
         "aaao:ZP43_has_similarity_subject": {
             "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-182741",
             "type": "DigitalObject",
-            "identified_by": {
-                "type": "Identifier",
-                "id": "ex:digitalobject/cms-182741/identifier/1",
-                "content": "cms-182741"
+            "identified_by": [
+                {
+                    "type": "Name",
+                    "id": "ex:digitalobject/cms-182741/appellation/1",
+                    "content": "Image cms-182741"
+                },
+                {
+                    "type": "Identifier",
+                    "id": "ex:digitalobject/cms-182741/appellation/2",
+                    "content": "cms-182741"
+                }
+            ],
+            "referred_to_by": {
+                "type": "LinguisticObject",
+                "id": "ex:digitalobject/cms-182741/linguisticobject/1",
+                "content": "Image cms-182741, one of the two images compared by the GTA image similarity API."
             }
         },
         "aaao:ZP44_ascribes_similarity_target": {
             "id": "https://iiif.gta.arch.ethz.ch/iiif/2/cms-132259",
             "type": "DigitalObject",
-            "identified_by": {
-                "type": "Identifier",
-                "id": "ex:digitalobject/cms-132259/identifier/1",
-                "content": "cms-132259"
+            "identified_by": [
+                {
+                    "type": "Name",
+                    "id": "ex:digitalobject/cms-132259/appellation/1",
+                    "content": "Image cms-132259"
+                },
+                {
+                    "type": "Identifier",
+                    "id": "ex:digitalobject/cms-132259/appellation/2",
+                    "content": "cms-132259"
+                }
+            ],
+            "referred_to_by": {
+                "type": "LinguisticObject",
+                "id": "ex:digitalobject/cms-132259/linguisticobject/1",
+                "content": "Image cms-132259, one of the two images compared by the GTA image similarity API."
             }
         },
         "aaao:ZP45_ascribes_similarity_relation": {
-            "id": "crm:P130_shows_features_of"
+            "id": "crm:P130_shows_features_of",
+            "type": "Type"
         },
         "aaao:ZP122_has_ascribed_dimension": {
             "id": "ex:similaritystatus/1234/dimension",
@@ -1072,16 +1097,39 @@ Fields marked \* are required by the SHACL shape.
                 "type": "Type",
                 "_label": "Similarity score"
             },
-            "value": 87.7
+            "value": 87.7,
+            "unit": {
+                "id": "http://qudt.org/vocab/unit/UNITLESS",
+                "type": "MeasurementUnit",
+                "_label": "unitless"
+            }
         },
         "is_produced_by": {
-            "id": "ex:digitalreading/101112",
+            "id": "ex:digitalreading/161718",
             "type": "DigitalReading",
-            "_label": "GTA image similarity detection",
+            "identified_by": {
+                "type": "Name",
+                "id": "ex:digitalreading/161718/appellation/1",
+                "content": "GTA image similarity detection"
+            },
+            "referred_to_by": {
+                "type": "LinguisticObject",
+                "id": "ex:digitalreading/161718/linguisticobject/1",
+                "content": "Similarity between images cms-182741 and cms-132259, computed by the GTA image similarity API."
+            },
             "crmpe:PP61_used_service": {
                 "id": "ex:service/1234",
                 "type": "crmpe:PE1_Service",
-                "_label": "GTA image similarity service"
+                "identified_by": {
+                    "type": "Name",
+                    "id": "ex:service/1234/appellation/1",
+                    "content": "GTA image similarity service"
+                },
+                "referred_to_by": {
+                    "type": "LinguisticObject",
+                    "id": "ex:service/1234/linguisticobject/1",
+                    "content": "The similarity search API for the GTA project, implemented as a SPARQL endpoint"
+                }
             }
         },
         "timespan": {
