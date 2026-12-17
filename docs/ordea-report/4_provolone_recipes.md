@@ -875,6 +875,30 @@ Fields marked \* are required by the SHACL shape.
 
 🚧 This section is still work-in-progress 🔜
 
+**Example**
+
+??? example "JSON-LD"
+    ```json
+    {
+        "@context": [
+            "https://linked.art/ns/v1/linked-art.json",
+            "https://docs.swissartresearch.net/ordea-report/provolone-context.jsonld"
+        ],
+        "id": "ex:digitalanalysis/1234",
+        "type": "aaao:ZE62_Digital_Analysis",
+        "identified_by": {
+            "type": "Name",
+            "id": "ex:digitalanalysis/1234/appellation/1",
+            "content": "BSO image classification results analysis"
+        },
+        "referred_to_by": {
+            "type": "LinguisticObject",
+            "id": "ex:digitalanalysis/1234/linguisticobject/1",
+            "content": "Analysis of the image classification results produced in the BSO project."
+        }
+    }
+    ```
+
 ## Semantics-related models
 
 ### Image classification
